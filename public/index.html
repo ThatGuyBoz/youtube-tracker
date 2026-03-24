@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>YouTube Tracker</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+  <!-- ═══ HEADER ══════════════════════════════════════════════════════════ -->
+
+  <header class="header">
+    <div class="header-left">
+      <div class="logo">▶ YT Tracker</div>
+      <div class="channel-name" id="channel-name">Not synced yet</div>
+    </div>
+    <div class="header-right">
+      <div class="sync-status" id="sync-status">—</div>
+      <button class="btn-sync" id="sync-btn">Sync Now</button>
+    </div>
+  </header>
+
+
+  <!-- ═══ MAIN ════════════════════════════════════════════════════════════ -->
+
+  <main class="main">
+
+  <!-- NAV -->
+    <nav class="nav">
+      <button class="nav-btn active" data-section="YouTube">YouTube</button>
+      <button class="nav-btn" data-section="Instagram">Instagram</button>
+      <button class="nav-btn" data-section="digests">Digests</button>
+    <!-- ── STAT CARDS ──────────────────────────────────────────────────── -->
+
+    <section class="stat-cards">
+
+      <div class="stat-card">
+        <div class="stat-label">Subscribers</div>
+        <div class="stat-value" id="stat-subscribers">—</div>
+        <div class="stat-delta" id="stat-subscribers-delta"></div>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-label">Total Views</div>
+        <div class="stat-value" id="stat-views">—</div>
+        <div class="stat-delta" id="stat-views-delta"></div>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-label">Videos</div>
+        <div class="stat-value" id="stat-videos">—</div>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-label">Top Video (7d)</div>
+        <div class="stat-value" id="stat-top-views">—</div>
+        <div class="stat-delta" id="stat-top-title"></div>
+      </div>
+
+    </section>
+
+
+    <!-- ── CHARTS ROW ──────────────────────────────────────────────────── -->
+
+    <section class="charts-row">
+
+      <div class="card chart-card">
+        <div class="card-header">
+          <h2 class="card-title">Subscriber Growth</h2>
+          <div class="range-btns">
+            <button class="range-btn active" data-days="7">7d</button>
+            <button class="range-btn" data-days="30">30d</button>
+            <button class="range-btn" data-days="90">90d</button>
+          </div>
+        </div>
+        <div class="chart-wrap">
+          <canvas id="subscribers-chart"></canvas>
+        </div>
+      </div>
+
+      <div class="card chart-card">
+        <div class="card-header">
+          <h2 class="card-title">Top Videos This Week</h2>
+        </div>
+        <div id="velocity-list" class="velocity-list">
+          <div class="empty-state">Sync your channel to see data</div>
+        </div>
+      </div>
+
+    </section>
+
+
+    <!-- ── VIDEO TABLE ─────────────────────────────────────────────────── -->
+
+    <section class="card table-card">
+
+      <div class="card-header">
+        <h2 class="card-title">All Videos</h2>
+        <div class="table-controls">
+          <input
+            type="text"
+            class="search-input"
+            id="video-search"
+            placeholder="Search videos..."
+          >
+          <select class="sort-select" id="sort-select">
+            <option value="published_at">Newest first</option>
+            <option value="views">Most views</option>
+            <option value="likes">Most likes</option>
+            <option value="ctr">Best CTR</option>
+            <option value="avg_view_duration">Best retention</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table class="video-table">
+          <thead>
+            <tr>
+              <th>Video</th>
+              <th>Published</th>
+              <th>Views</th>
+              <th>Likes</th>
+              <th>Comments</th>
+              <th>CTR</th>
+              <th>Avg Duration</th>
+              <th>Watch Time</th>
+            </tr>
+          </thead>
+          <tbody id="video-tbody">
+            <tr>
+              <td colspan="8" class="empty-state">Sync your channel to see videos</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+    </section>
+
+
+    <!-- ── STRATEGY DIGESTS ────────────────────────────────────────────── -->
+
+    <section class="card digest-card">
+      <div class="card-header">
+        <h2 class="card-title">Strategy Digests</h2>
+        <button class="btn-secondary" id="digest-btn" disabled>
+          Generate Digest
+        </button>
+      </div>
+      <div id="digest-list">
+        <div class="empty-state">
+          Add your Anthropic API key to <code>.env</code> to enable AI strategy digests
+        </div>
+      </div>
+    </section>
+
+
+  </main>
+
+
+  <!-- ═══ TOAST ═══════════════════════════════════════════════════════════ -->
+
+  <div class="toast" id="toast"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+  <script src="app.js"></script>
+
+</body>
+</html>
