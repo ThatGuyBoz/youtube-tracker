@@ -1,4 +1,4 @@
-/* ─── TOKENS ─────────────────────────────────────────────────────────────── */
+/* ─── TOKENS ─── */
 
 :root {
   --bg:          #0d0d0d;
@@ -20,7 +20,7 @@
 }
 
 
-/* ─── RESET ──────────────────────────────────────────────────────────────── */
+/* ─── RESET ─── */
 
 *,
 *::before,
@@ -28,6 +28,7 @@
   margin: 0;
   padding: 0;
   box-sizing: border-box;
+  cursor: url('/data/icons/cursor.png') 0 0, auto !important;
 }
 
 html,
@@ -38,14 +39,16 @@ body {
   font-family: var(--font);
   font-size: 14px;
   line-height: 1.5;
+  /* 0 0 means the click point is the top-left corner */
+  cursor: url('/data/icons/cursor.png') 0 0, auto !important;
 }
 
-button {
-  cursor: pointer;
+button, .video-cell, .velocity-item {
   font-family: inherit;
   border: none;
   background: none;
   color: inherit;
+  cursor: url('/data/icons/cursor.png') 0 0, pointer !important;
 }
 
 input,
@@ -63,7 +66,7 @@ code {
 }
 
 
-/* ─── HEADER ─────────────────────────────────────────────────────────────── */
+/* ─── HEADER ─── */
 
 .header {
   position: sticky;
@@ -71,6 +74,7 @@ code {
   z-index: 100;
   display: flex;
   align-items: center;
+  left: 200px;
   justify-content: space-between;
   padding: 0 24px;
   height: 56px;
@@ -89,6 +93,8 @@ code {
   font-weight: 700;
   color: var(--accent);
   letter-spacing: 0.02em;
+  text-align: center;
+  margin-left: 45px;
 }
 
 .channel-name {
@@ -134,19 +140,119 @@ code {
 .btn-secondary:disabled { opacity: 0.4; cursor: not-allowed; }
 
 
-/* ─── MAIN LAYOUT ────────────────────────────────────────────────────────── */
+/* ─── MAIN LAYOUT ─── */
 
 .main {
-  max-width: 1400px;
-  margin: 0 auto;
+  margin-left: 200px;
   padding: 24px;
   display: flex;
   flex-direction: column;
   gap: 20px;
+  transition: margin-left 0.2s ease;
 }
 
+/* ─── NAV ─── */
 
-/* ─── STAT CARDS ─────────────────────────────────────────────────────────── */
+.nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  width: 200px;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg-card);
+  border-right: 1px solid var(--border);
+  padding: 24px 12px;
+  gap: 4px;
+  z-index: 100;
+  transition: width 0.2s ease;
+}
+
+.nav-logo {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--accent);
+  letter-spacing: 0.02em;
+  padding: 0 12px;
+  margin-bottom: 24px;
+}
+
+.nav-btn {
+  position: relative;
+  padding: 10px 12px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-muted);
+  background: none;
+  border: none;
+  border-radius: 6px;
+  cursor: url('/data/icons/cursor.png') 0 0, pointer !important;
+  text-align: left;
+  transition: all 0.15s;
+  width: 100%;
+}
+
+.nav-btn:hover {
+  color: var(--text);
+  background: var(--bg-hover);
+}
+
+.nav-btn.active {
+  color: var(--text);
+  background: var(--accent-dim);
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.nav-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 24px;
+  padding: 0 4px;
+}
+
+.nav-toggle {
+  background: none;
+  border: none;
+  color: var(--text-muted);
+  font-size: 16px;
+  cursor: pointer;
+  padding: 4px 8px;
+  border-radius: 4px;
+  transition: all 0.15s;
+  cursor: url('/data/icons/cursor.png') 0 0, pointer !important;}
+
+.nav-toggle:hover {
+  color: var(--text);
+  background: var(--bg-hover);
+}
+
+.nav.collapsed {
+  width: 56px;
+  padding: 8px;
+}
+
+.nav.collapsed .nav-logo,
+.nav.collapsed .nav-btn span {
+  display: none;
+}
+
+.nav.collapsed .nav-btn {
+  text-align: center;
+  padding: 10px;
+}
+
+.nav-hidden {
+  display: none;
+}
+
+.main.collapsed {
+  margin-left: 56px;
+}
+
+/* ─── STAT CARDS ─── */
 
 .stat-cards {
   display: grid;
@@ -187,7 +293,7 @@ code {
 .stat-delta.negative { color: var(--accent); }
 
 
-/* ─── CHARTS ROW ─────────────────────────────────────────────────────────── */
+/* ─── CHARTS ROW ─── */
 
 .charts-row {
   display: grid;
@@ -196,7 +302,7 @@ code {
 }
 
 
-/* ─── CARD BASE ──────────────────────────────────────────────────────────── */
+/* ─── CARD BASE ─── */
 
 .card {
   background: var(--bg-card);
@@ -228,7 +334,7 @@ code {
 }
 
 
-/* ─── RANGE BUTTONS ──────────────────────────────────────────────────────── */
+/* ─── RANGE BUTTONS ─── */
 
 .range-btns {
   display: flex;
@@ -248,7 +354,7 @@ code {
 .range-btn.active { background: var(--accent-dim); border-color: var(--accent); color: var(--accent); }
 
 
-/* ─── VELOCITY LIST ──────────────────────────────────────────────────────── */
+/* ─── VELOCITY LIST ─── */
 
 .velocity-list {
   padding: 12px;
@@ -309,7 +415,7 @@ code {
 }
 
 
-/* ─── VIDEO TABLE ────────────────────────────────────────────────────────── */
+/* ─── VIDEO TABLE ─── */
 
 .table-card {
   overflow: hidden;
@@ -403,6 +509,7 @@ code {
   font-size: 13px;
   font-weight: 500;
   display: -webkit-box;
+  line-clamp: 2;
   -webkit-line-clamp: 2;
   -webkit-box-orient: vertical;
   overflow: hidden;
@@ -430,7 +537,7 @@ code {
 .ctr-low  { color: var(--accent); }
 
 
-/* ─── DIGEST CARD ────────────────────────────────────────────────────────── */
+/* ─── DIGEST CARD ─── */
 
 .digest-card {
   margin-bottom: 8px;
@@ -467,7 +574,7 @@ code {
 }
 
 
-/* ─── EMPTY STATE ────────────────────────────────────────────────────────── */
+/* ─── EMPTY STATE ─── */
 
 .empty-state {
   padding: 32px;
@@ -477,7 +584,7 @@ code {
 }
 
 
-/* ─── TOAST ──────────────────────────────────────────────────────────────── */
+/* ─── TOAST ─── */
 
 .toast {
   position: fixed;
@@ -503,14 +610,14 @@ code {
 }
 
 
-/* ─── SCROLLBAR ──────────────────────────────────────────────────────────── */
+/* ─── SCROLLBAR ─── */
 
 ::-webkit-scrollbar       { width: 4px; height: 4px; }
 ::-webkit-scrollbar-track { background: transparent; }
 ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 2px; }
 
 
-/* ─── RESPONSIVE ─────────────────────────────────────────────────────────── */
+/* ─── RESPONSIVE ─── */
 
 @media (max-width: 1024px) {
   .stat-cards  { grid-template-columns: repeat(2, 1fr); }
@@ -521,4 +628,16 @@ code {
   .main        { padding: 16px; }
   .stat-cards  { grid-template-columns: 1fr 1fr; }
   .stat-value  { font-size: 22px; }
+}
+
+/* ─── SPA PAGES ─── */
+ 
+.page {
+  display: none;
+  flex-direction: column;
+  gap: 20px;
+}
+ 
+.page.active {
+  display: flex;
 }

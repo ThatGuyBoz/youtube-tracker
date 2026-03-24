@@ -24,7 +24,6 @@ async function loadInitialData() {
   }
 
   channelId = status.channels[0].id;
-  document.getElementById('digest-btn').disabled = false;
   await Promise.all([
     loadChannelData(),
     loadVideos(),
@@ -306,11 +305,45 @@ function renderDigests(digests) {
 // ─── EVENT LISTENERS ───────────────────────────────────────────────────────
 
 function setupEventListeners() {
+  // Use querySelector to match the classes in your CSS (.nav, .main, .nav-toggle)
+  const nav = document.querySelector('.nav');
+  const main = document.querySelector('.main');
+  const toggleBtn = document.querySelector('.nav-toggle');
+
+  if (toggleBtn && nav && main) {
+    toggleBtn.addEventListener('click', () => {
+      // 1. Toggle the 'nav-hidden' class from your CSS
+      nav.classList.toggle('collapsed');
+      // 2. Adjust the main content margin so it fills the screen gap
+      if (nav.classList.contains('collapsed')) {
+        main.style.marginLeft = '0';
+      } else {
+        main.style.marginLeft = '200px';
+      }
+    });
+  }
+
+  /* ─── SPA NAV ─── */
+ 
+document.querySelectorAll('.nav-btn[data-page]').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const target = btn.dataset.page;
+ 
+    // Swap active nav button
+    document.querySelectorAll('.nav-btn[data-page]').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+ 
+    // Swap active page
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.getElementById('page-' + target).classList.add('active');
+  });
+});
+
   // Sync button
-  document.getElementById('sync-btn').addEventListener('click', triggerSync);
+document.getElementById('sync-btn').addEventListener('click', triggerSync);
 
   // Range buttons for chart
-  document.querySelectorAll('.range-btn').forEach((btn) => {
+document.querySelectorAll('.range-btn').forEach((btn) => {
     btn.addEventListener('click', async () => {
       document.querySelectorAll('.range-btn').forEach((b) => b.classList.remove('active'));
       btn.classList.add('active');
@@ -336,25 +369,6 @@ function setupEventListeners() {
     });
     renderVideoTable(filteredVids);
   });
-
-  document.getElementById('digest-btn').addEventListener('click', async () => {
-  const btn = document.getElementById('digest-btn');
-  btn.disabled = true;
-  btn.textContent = 'Generating...';
-  showToast('Asking Claude for strategy advice...');
-
-  const result = await apiFetch(`/api/channel/${channelId}/digest`, { method: 'POST' });
-
-  btn.disabled = false;
-  btn.textContent = 'Generate Digest';
-
-  if (result?.success) {
-    showToast('✓ Digest generated');
-    await loadDigests();
-  } else {
-    showToast('Failed — check terminal for details');
-  }
-});
 }
 
 
@@ -408,6 +422,17 @@ function escHtml(str) {
     .replace(/"/g, '&quot;');
 }
 
+// -- PORT LOGIC --- //
+
+const express = require('express');
+const app = express();
+
+// ... your routes and logic ...
+
+const PORT = process.env.PORT || 10000;
+app.listen(PORT, () => {
+  console.log(`Server running on port ${PORT}`);
+});
 
 // ─── FORMAT HELPERS ────────────────────────────────────────────────────────
 

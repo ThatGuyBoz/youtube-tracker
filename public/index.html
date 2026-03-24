@@ -4,13 +4,13 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>YouTube Tracker</title>
+  <title>YT Tracker</title>
   <link rel="stylesheet" href="styles.css">
 </head>
 
 <body>
 
-  <!-- ═══ HEADER ══════════════════════════════════════════════════════════ -->
+  <!-- ═══ HEADER ═══ -->
 
   <header class="header">
     <div class="header-left">
@@ -24,144 +24,242 @@
   </header>
 
 
-  <!-- ═══ MAIN ════════════════════════════════════════════════════════════ -->
+  <!-- ═══ MAIN ═══ -->
 
   <main class="main">
 
-  <!-- NAV -->
-    <nav class="nav">
-      <button class="nav-btn active" data-section="YouTube">YouTube</button>
-      <button class="nav-btn" data-section="Instagram">Instagram</button>
-      <button class="nav-btn" data-section="digests">Digests</button>
-    <!-- ── STAT CARDS ──────────────────────────────────────────────────── -->
+    <!-- NAV -->
+    <nav class="nav" id="nav">
+      <div class="nav-header">
+        <button class="nav-toggle" id="nav-toggle">☰</button>
+      </div>
+      <button class="nav-btn active" data-page="youtube"><span>YouTube</span></button>
+      <button class="nav-btn" data-page="instagram"><span>Instagram</span></button>
+      <button class="nav-btn" data-page="digests"><span>Digests</span></button>
+    </nav>
 
-    <section class="stat-cards">
 
-      <div class="stat-card">
-        <div class="stat-label">Subscribers</div>
-        <div class="stat-value" id="stat-subscribers">—</div>
-        <div class="stat-delta" id="stat-subscribers-delta"></div>
+    <!-- ══ PAGE: YOUTUBE ══ -->
+
+    <section class="page active" id="page-youtube">
+
+      <div class="stat-cards">
+
+        <div class="stat-card">
+          <div class="stat-label">Subscribers</div>
+          <div class="stat-value" id="stat-subscribers">—</div>
+          <div class="stat-delta" id="stat-subscribers-delta"></div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-label">Total Views</div>
+          <div class="stat-value" id="stat-views">—</div>
+          <div class="stat-delta" id="stat-views-delta"></div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-label">Videos</div>
+          <div class="stat-value" id="stat-videos">—</div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-label">Top Video (7d)</div>
+          <div class="stat-value" id="stat-top-views">—</div>
+          <div class="stat-delta" id="stat-top-title"></div>
+        </div>
+
       </div>
 
-      <div class="stat-card">
-        <div class="stat-label">Total Views</div>
-        <div class="stat-value" id="stat-views">—</div>
-        <div class="stat-delta" id="stat-views-delta"></div>
-      </div>
+      <div class="charts-row">
 
-      <div class="stat-card">
-        <div class="stat-label">Videos</div>
-        <div class="stat-value" id="stat-videos">—</div>
-      </div>
-
-      <div class="stat-card">
-        <div class="stat-label">Top Video (7d)</div>
-        <div class="stat-value" id="stat-top-views">—</div>
-        <div class="stat-delta" id="stat-top-title"></div>
-      </div>
-
-    </section>
-
-
-    <!-- ── CHARTS ROW ──────────────────────────────────────────────────── -->
-
-    <section class="charts-row">
-
-      <div class="card chart-card">
-        <div class="card-header">
-          <h2 class="card-title">Subscriber Growth</h2>
-          <div class="range-btns">
-            <button class="range-btn active" data-days="7">7d</button>
-            <button class="range-btn" data-days="30">30d</button>
-            <button class="range-btn" data-days="90">90d</button>
+        <div class="card chart-card">
+          <div class="card-header">
+            <h2 class="card-title">Subscriber Growth</h2>
+            <div class="range-btns">
+              <button class="range-btn active" data-days="7">7d</button>
+              <button class="range-btn" data-days="30">30d</button>
+              <button class="range-btn" data-days="90">90d</button>
+            </div>
+          </div>
+          <div class="chart-wrap">
+            <canvas id="subscribers-chart"></canvas>
           </div>
         </div>
-        <div class="chart-wrap">
-          <canvas id="subscribers-chart"></canvas>
+
+        <div class="card chart-card">
+          <div class="card-header">
+            <h2 class="card-title">Top Videos This Week</h2>
+          </div>
+          <div id="velocity-list" class="velocity-list">
+            <div class="empty-state">Sync your channel to see data</div>
+          </div>
         </div>
+
       </div>
 
-      <div class="card chart-card">
+      <div class="card table-card">
+
         <div class="card-header">
-          <h2 class="card-title">Top Videos This Week</h2>
+          <h2 class="card-title">All Videos</h2>
+          <div class="table-controls">
+            <input
+              type="text"
+              class="search-input"
+              id="video-search"
+              placeholder="Search videos..."
+            >
+            <select class="sort-select" id="sort-select">
+              <option value="published_at">Newest first</option>
+              <option value="views">Most views</option>
+              <option value="likes">Most likes</option>
+              <option value="ctr">Best CTR</option>
+              <option value="avg_view_duration">Best retention</option>
+            </select>
+          </div>
         </div>
-        <div id="velocity-list" class="velocity-list">
-          <div class="empty-state">Sync your channel to see data</div>
+
+        <div class="table-wrap">
+          <table class="video-table">
+            <thead>
+              <tr>
+                <th>Video</th>
+                <th>Published</th>
+                <th>Views</th>
+                <th>Likes</th>
+                <th>Comments</th>
+                <th>CTR</th>
+                <th>Avg Duration</th>
+                <th>Watch Time</th>
+              </tr>
+            </thead>
+            <tbody id="video-tbody">
+              <tr>
+                <td colspan="8" class="empty-state">Sync your channel to see videos</td>
+              </tr>
+            </tbody>
+          </table>
         </div>
+
       </div>
 
     </section>
 
 
-    <!-- ── VIDEO TABLE ─────────────────────────────────────────────────── -->
+    <!-- ══ PAGE: INSTAGRAM ══ -->
 
-    <section class="card table-card">
+    <section class="page" id="page-instagram">
 
-      <div class="card-header">
-        <h2 class="card-title">All Videos</h2>
-        <div class="table-controls">
-          <input
-            type="text"
-            class="search-input"
-            id="video-search"
-            placeholder="Search videos..."
-          >
-          <select class="sort-select" id="sort-select">
-            <option value="published_at">Newest first</option>
-            <option value="views">Most views</option>
-            <option value="likes">Most likes</option>
-            <option value="ctr">Best CTR</option>
-            <option value="avg_view_duration">Best retention</option>
-          </select>
+      <div class="stat-cards">
+
+        <div class="stat-card">
+          <div class="stat-label">Followers</div>
+          <div class="stat-value" id="ig-followers">—</div>
+          <div class="stat-delta" id="ig-followers-delta"></div>
         </div>
+
+        <div class="stat-card">
+          <div class="stat-label">Following</div>
+          <div class="stat-value" id="ig-following">—</div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-label">Avg Reach</div>
+          <div class="stat-value" id="ig-reach">—</div>
+          <div class="stat-delta" id="ig-reach-delta"></div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-label">Avg Engagement</div>
+          <div class="stat-value" id="ig-engagement">—</div>
+          <div class="stat-delta" id="ig-engagement-delta"></div>
+        </div>
+
       </div>
 
-      <div class="table-wrap">
-        <table class="video-table">
-          <thead>
-            <tr>
-              <th>Video</th>
-              <th>Published</th>
-              <th>Views</th>
-              <th>Likes</th>
-              <th>Comments</th>
-              <th>CTR</th>
-              <th>Avg Duration</th>
-              <th>Watch Time</th>
-            </tr>
-          </thead>
-          <tbody id="video-tbody">
-            <tr>
-              <td colspan="8" class="empty-state">Sync your channel to see videos</td>
-            </tr>
-          </tbody>
-        </table>
+      <div class="charts-row">
+
+        <div class="card chart-card">
+          <div class="card-header">
+            <h2 class="card-title">Follower Growth</h2>
+            <div class="range-btns">
+              <button class="range-btn active" data-days="7">7d</button>
+              <button class="range-btn" data-days="30">30d</button>
+              <button class="range-btn" data-days="90">90d</button>
+            </div>
+          </div>
+          <div class="chart-wrap">
+            <canvas id="ig-followers-chart"></canvas>
+          </div>
+        </div>
+
+        <div class="card chart-card">
+          <div class="card-header">
+            <h2 class="card-title">Engagement Rate</h2>
+          </div>
+          <div class="chart-wrap">
+            <canvas id="ig-engagement-chart"></canvas>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="card table-card">
+
+        <div class="card-header">
+          <h2 class="card-title">Recent Posts</h2>
+        </div>
+
+        <div class="table-wrap">
+          <table class="video-table">
+            <thead>
+              <tr>
+                <th>Post</th>
+                <th>Date</th>
+                <th>Type</th>
+                <th>Likes</th>
+                <th>Comments</th>
+                <th>Reach</th>
+                <th>Engagement</th>
+              </tr>
+            </thead>
+            <tbody id="ig-post-tbody">
+              <tr>
+                <td colspan="7" class="empty-state">Connect your Instagram account to see posts</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
       </div>
 
     </section>
 
 
-    <!-- ── STRATEGY DIGESTS ────────────────────────────────────────────── -->
+    <!-- ══ PAGE: DIGESTS ══ -->
 
-    <section class="card digest-card">
-      <div class="card-header">
-        <h2 class="card-title">Strategy Digests</h2>
-        <button class="btn-secondary" id="digest-btn" disabled>
-          Generate Digest
-        </button>
-      </div>
-      <div id="digest-list">
-        <div class="empty-state">
-          Add your Anthropic API key to <code>.env</code> to enable AI strategy digests
+    <section class="page" id="page-digests">
+
+      <div class="card digest-card">
+        <div class="card-header">
+          <h2 class="card-title">Strategy Digests</h2>
+          <button class="btn-secondary" id="digest-btn" disabled>
+            Generate Digest
+          </button>
+        </div>
+        <div id="digest-list">
+          <div class="empty-state">
+            Add your Grok API key to <code>.env</code> to enable AI strategy digests
+          </div>
         </div>
       </div>
+
     </section>
 
 
   </main>
 
 
-  <!-- ═══ TOAST ═══════════════════════════════════════════════════════════ -->
+  <!-- ═══ TOAST ═══ -->
 
   <div class="toast" id="toast"></div>
 
