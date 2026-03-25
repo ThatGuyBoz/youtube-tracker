@@ -157,8 +157,8 @@ code {
 /* ─── MAIN LAYOUT ─── */
 
 .main {
-  margin-left: 200px; /* Matches navbar width */
-  padding-top: 56px; /* Matches header height */
+  margin-left: 200px;
+  padding: 56px 24px 24px 24px; /* top right bottom left */
   display: flex;
   flex-direction: column;
   gap: 20px;
