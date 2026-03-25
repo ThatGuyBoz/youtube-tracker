@@ -16,5 +16,8 @@
     "groq-sdk": "^0.3.3",
     "node-cron": "^3.0.3",
     "open": "^9.1.0"
+  },
+  "devDependencies": {
+    "prettier": "3.8.1"
   }
 }
